@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NS Trading - Color Trading Game</title>
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <script src="/socket.io/socket.io.js"></script>
+</head>
+<body class="bg-slate-950 text-white font-sans min-h-screen flex flex-col items-center p-4">
+
+    <!-- Header -->
+    <div class="w-full max-w-2xl mb-6">
+        <h1 class="text-4xl font-black text-center bg-gradient-to-r from-violet-500 via-purple-500 to-pink-500 bg-clip-text text-transparent">NS Trading</h1>
+        <p class="text-center text-gray-400 text-sm mt-1">🎮 Premium Color Trading Platform</p>
+    </div>
+
+    <!-- Balance Card -->
+    <div class="w-full max-w-md bg-gradient-to-r from-violet-600 to-indigo-700 p-5 rounded-2xl shadow-xl mb-4 mt-2">
+        <p class="text-xs text-indigo-200 uppercase tracking-wider">Available Balance</p>
+        <h1 class="text-3xl font-extrabold mt-1">₹<span id="balance">5,000.00</span></h1>
+        <div class="mt-4 flex justify-between items-center text-xs text-indigo-100 bg-black/20 p-2 rounded-lg">
+            <span>Period ID: <strong id="period-id" class="font-mono">Loading...</strong></span>
+            <span id="connection-status" class="px-2 py-1 bg-green-600 rounded text-xs font-bold">● Online</span>
+        </div>
+    </div>
+
+    <!-- Timer Card -->
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 p-6 rounded-2xl text-center shadow-lg mb-4">
+        <p class="text-gray-400 text-xs uppercase tracking-widest mb-1">Time Remaining</p>
+        <h2 id="timer" class="text-5xl font-mono font-black text-amber-400">00:30</h2>
+    </div>
+
+    <!-- Bet Amount Input -->
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-lg mb-4">
+        <label class="text-xs text-gray-400 uppercase tracking-wider">Bet Amount</label>
+        <div class="flex gap-2 mt-2">
+            <input type="number" id="bet-amount" placeholder="Enter amount" min="1" max="5000" value="100" class="flex-1 bg-slate-800 border border-slate-700 rounded-lg px-3 py-2 text-white focus:outline-none focus:border-violet-500">
+            <button onclick="setQuickBet(500)" class="bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-lg text-xs font-bold">₹500</button>
+            <button onclick="setQuickBet(1000)" class="bg-slate-700 hover:bg-slate-600 px-3 py-2 rounded-lg text-xs font-bold">₹1K</button>
+        </div>
+    </div>
+
+    <!-- Color Selection -->
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-lg mb-4">
+        <p class="text-center text-xs text-gray-400 mb-3">Select a color to trade</p>
+        <div class="grid grid-cols-3 gap-3">
+            <button onclick="placeBet('Green')" class="bg-green-600 hover:bg-green-500 font-bold py-3 rounded-xl shadow-md transition transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" id="btn-green">🟢 Green</button>
+            <button onclick="placeBet('Violet')" class="bg-purple-600 hover:bg-purple-500 font-bold py-3 rounded-xl shadow-md transition transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" id="btn-violet">🟣 Violet</button>
+            <button onclick="placeBet('Red')" class="bg-red-600 hover:bg-red-500 font-bold py-3 rounded-xl shadow-md transition transform active:scale-95 disabled:opacity-50 disabled:cursor-not-allowed" id="btn-red">🔴 Red</button>
+        </div>
+        <p id="status-message" class="text-center text-xs text-amber-300 mt-3 h-4"></p>
+    </div>
+
+    <!-- Recent Results -->
+    <div class="w-full max-w-md bg-slate-900 border border-slate-800 p-4 rounded-2xl shadow-lg">
+        <h3 class="text-sm font-bold text-gray-300 mb-3 border-b border-slate-800 pb-2">📊 Recent Results</h3>
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead>
+                    <tr class="text-gray-500 uppercase font-mono">
+                        <th class="pb-2">Period ID</th>
+                        <th class="pb-2">Color</th>
+                        <th class="pb-2">Number</th>
+                    </tr>
+                </thead>
+                <tbody id="history-table" class="font-mono divide-y divide-slate-800/50">
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- Error Notification -->
+    <div id="error-notification" class="hidden fixed bottom-4 right-4 bg-red-600 text-white px-4 py-3 rounded-lg shadow-lg">
+        <span id="error-text"></span>
+    </div>
+
+    <!-- Success Notification -->
+    <div id="success-notification" class="hidden fixed bottom-4 right-4 bg-green-600 text-white px-4 py-3 rounded-lg shadow-lg">
+        <span id="success-text"></span>
+    </div>
+
+    <script src="/js/game.js"></script>
+</body>
+</html>
